@@ -1,0 +1,178 @@
+/** Numbering follows the guides: SL x.y and AHL x.y share one sequence. */
+export const math: Record<string, string> = {
+  // Mathematics: analysis and approaches guide, first assessment 2021
+  "math-aa": `
+# 1 Number and algebra
+- 1.1 Scientific notation
+- 1.2 Arithmetic sequences and series
+- 1.3 Geometric sequences and series
+- 1.4 Financial applications: compound interest and depreciation
+- 1.5 Integer exponents and introduction to logarithms
+- 1.6 Simple deductive proof
+- 1.7 Rational exponents and laws of logarithms
+- 1.8 Infinite convergent geometric series
+- 1.9 The binomial theorem
+- 1.10 Counting principles and extended binomial theorem [HL]
+- 1.11 Partial fractions [HL]
+- 1.12 Complex numbers: Cartesian form and the complex plane [HL]
+- 1.13 Complex numbers: polar and Euler form [HL]
+- 1.14 Complex roots and De Moivre's theorem [HL]
+- 1.15 Proof by induction, contradiction and counterexample [HL]
+- 1.16 Systems of linear equations [HL]
+# 2 Functions
+- 2.1 Equations of straight lines
+- 2.2 Functions, domain, range and inverse
+- 2.3 Graphing functions
+- 2.4 Key features of graphs and intersections
+- 2.5 Composite and inverse functions
+- 2.6 Quadratic functions
+- 2.7 Quadratic equations, inequalities and the discriminant
+- 2.8 Reciprocal and rational functions
+- 2.9 Exponential and logarithmic functions
+- 2.10 Solving equations graphically and analytically
+- 2.11 Transformations of graphs
+- 2.12 Polynomials, factor and remainder theorems [HL]
+- 2.13 Further rational functions [HL]
+- 2.14 Odd, even, inverse and self-inverse functions [HL]
+- 2.15 Solving g(x) ≥ f(x) [HL]
+- 2.16 Modulus, reciprocal and squared graphs [HL]
+# 3 Geometry and trigonometry
+- 3.1 3D distance, midpoint, volume and surface area
+- 3.2 Right-angled trigonometry, sine and cosine rules
+- 3.3 Applications of trigonometry
+- 3.4 Radians, arcs and sectors
+- 3.5 Unit circle, exact values and the ambiguous case
+- 3.6 Pythagorean and double angle identities
+- 3.7 Circular functions and their graphs
+- 3.8 Trigonometric equations
+- 3.9 Reciprocal and inverse trigonometric functions [HL]
+- 3.10 Compound angle identities [HL]
+- 3.11 Symmetry of trigonometric graphs [HL]
+- 3.12 Vectors [HL]
+- 3.13 Scalar product [HL]
+- 3.14 Vector equation of a line [HL]
+- 3.15 Coincident, parallel, intersecting and skew lines [HL]
+- 3.16 Vector product [HL]
+- 3.17 Equations of planes [HL]
+- 3.18 Intersections and angles of lines and planes [HL]
+# 4 Statistics and probability
+- 4.1 Sampling, data and outliers
+- 4.2 Presenting data
+- 4.3 Central tendency and dispersion
+- 4.4 Linear correlation and regression
+- 4.5 Probability concepts
+- 4.6 Combined and conditional probability
+- 4.7 Discrete random variables
+- 4.8 Binomial distribution
+- 4.9 Normal distribution
+- 4.10 Regression line of x on y
+- 4.11 Formal conditional probability and independence
+- 4.12 Standardizing normal variables
+- 4.13 Bayes' theorem [HL]
+- 4.14 Continuous random variables and variance [HL]
+# 5 Calculus
+- 5.1 Limits and the derivative
+- 5.2 Increasing and decreasing functions
+- 5.3 Differentiating polynomials
+- 5.4 Tangents and normals
+- 5.5 Introduction to integration
+- 5.6 Chain, product and quotient rules
+- 5.7 Second derivative and graphical behaviour
+- 5.8 Maxima, minima, optimization and inflexion
+- 5.9 Kinematics
+- 5.10 Indefinite integrals and substitution
+- 5.11 Definite integrals and areas
+- 5.12 Continuity, differentiability and first principles [HL]
+- 5.13 L'Hôpital's rule and limits [HL]
+- 5.14 Implicit differentiation and related rates [HL]
+- 5.15 Further derivatives and integrals [HL]
+- 5.16 Integration by substitution and by parts [HL]
+- 5.17 Areas with the y-axis and volumes of revolution [HL]
+- 5.18 First order differential equations [HL]
+- 5.19 Maclaurin series [HL]`,
+  // Mathematics: applications and interpretation guide, first assessment 2021
+  "math-ai": `
+# 1 Number and algebra
+- 1.1 Scientific notation
+- 1.2 Arithmetic sequences and series
+- 1.3 Geometric sequences and series
+- 1.4 Financial applications: compound interest and depreciation
+- 1.5 Integer exponents and introduction to logarithms
+- 1.6 Approximation, bounds and percentage error
+- 1.7 Amortization and annuities
+- 1.8 Solving systems and polynomials with technology
+- 1.9 Laws of logarithms [HL]
+- 1.10 Rational exponents [HL]
+- 1.11 Infinite geometric series [HL]
+- 1.12 Complex numbers: Cartesian form [HL]
+- 1.13 Complex numbers: polar and exponential form [HL]
+- 1.14 Matrices [HL]
+- 1.15 Eigenvalues and eigenvectors [HL]
+# 2 Functions
+- 2.1 Equations of straight lines
+- 2.2 Functions, domain, range and inverse
+- 2.3 Graphing functions
+- 2.4 Key features of graphs and intersections
+- 2.5 Modelling with functions
+- 2.6 Modelling skills
+- 2.7 Composite and inverse functions [HL]
+- 2.8 Transformations of graphs [HL]
+- 2.9 Further modelling functions [HL]
+- 2.10 Log scaling and linearizing data [HL]
+# 3 Geometry and trigonometry
+- 3.1 3D distance, midpoint, volume and surface area
+- 3.2 Right-angled trigonometry, sine and cosine rules
+- 3.3 Applications of trigonometry
+- 3.4 Arcs and sectors
+- 3.5 Perpendicular bisectors
+- 3.6 Voronoi diagrams
+- 3.7 Radians [HL]
+- 3.8 Unit circle, identities and trigonometric equations [HL]
+- 3.9 Matrix transformations [HL]
+- 3.10 Vectors [HL]
+- 3.11 Vector equation of a line [HL]
+- 3.12 Vector kinematics [HL]
+- 3.13 Scalar and vector products [HL]
+- 3.14 Graph theory [HL]
+- 3.15 Adjacency and transition matrices [HL]
+- 3.16 Tree and cycle algorithms [HL]
+# 4 Statistics and probability
+- 4.1 Sampling, data and outliers
+- 4.2 Presenting data
+- 4.3 Central tendency and dispersion
+- 4.4 Linear correlation and regression
+- 4.5 Probability concepts
+- 4.6 Combined and conditional probability
+- 4.7 Discrete random variables
+- 4.8 Binomial distribution
+- 4.9 Normal distribution
+- 4.10 Spearman's rank correlation
+- 4.11 Hypothesis testing: chi-squared and t-tests
+- 4.12 Data collection, validity and reliability [HL]
+- 4.13 Non-linear regression [HL]
+- 4.14 Linear combinations and unbiased estimates [HL]
+- 4.15 Sample means and the central limit theorem [HL]
+- 4.16 Confidence intervals [HL]
+- 4.17 Poisson distribution [HL]
+- 4.18 Critical regions and further tests [HL]
+- 4.19 Transition matrices and Markov chains [HL]
+# 5 Calculus
+- 5.1 Limits and the derivative
+- 5.2 Increasing and decreasing functions
+- 5.3 Differentiating polynomials
+- 5.4 Tangents and normals
+- 5.5 Introduction to integration
+- 5.6 Local maxima and minima
+- 5.7 Optimization
+- 5.8 Trapezoidal rule
+- 5.9 Further derivatives, rules and related rates [HL]
+- 5.10 Second derivative [HL]
+- 5.11 Further integration and substitution [HL]
+- 5.12 Areas and volumes of revolution [HL]
+- 5.13 Kinematics [HL]
+- 5.14 Differential equations and separation of variables [HL]
+- 5.15 Slope fields [HL]
+- 5.16 Euler's method [HL]
+- 5.17 Phase portraits [HL]
+- 5.18 Second order differential equations [HL]`,
+};
