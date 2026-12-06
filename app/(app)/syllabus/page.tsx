@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarDays, ChevronDown, Info, Pencil, Plus, Trash2, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Info, ListChecks, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useState } from "react";
 import { useData } from "@/components/app/data-provider";
 import { Bento, BentoCard, Empty, HatchedProgress, LevelTag, PageHeader, Tag } from "@/components/app/ui";
@@ -120,6 +120,26 @@ function AddTopic({ subject, parentId, label }: { subject: ChosenSubject; parent
       <Button type="submit" disabled={!title.trim()}>Add</Button>
       <Button type="button" variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
     </form>
+  );
+}
+
+/** Puts every topic of a subject on (or off) this exam in one go; revision ticks are kept. */
+function AllTopicsButton({ topics, subject, exam }: { topics: Topic[]; subject: ChosenSubject; exam: Exam }) {
+  const { syllabus_progress, saveProgress } = useData();
+  const rows = topics.flatMap(leaves);
+  const state = (id: string) => syllabus_progress.find((r) => r.exam_id === exam.id && r.subject_name === subject.name && r.topic_id === id);
+  const all = rows.length > 0 && rows.every((r) => state(r.id)?.is_tested);
+  if (!rows.length) return null;
+  return (
+    <Button
+      variant={all ? "outline" : "default"} size="sm"
+      onClick={() => void saveProgress(rows.map((r) => ({
+        exam_id: exam.id, subject_name: subject.name, topic_id: r.id,
+        is_tested: !all, is_completed: state(r.id)?.is_completed ?? false,
+      })))}
+    >
+      {all ? <><X /> Remove all topics</> : <><ListChecks /> Add all topics</>}
+    </Button>
   );
 }
 
@@ -252,7 +272,10 @@ export default function SyllabusPage() {
             <BentoCard>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-lg font-semibold">{tree.subject.name} <LevelTag level={tree.subject.level} /></h2>
-                <Button variant="outline" size="sm" onClick={() => setDialog(exam)}><Pencil /> Edit {exam.exam_name}</Button>
+                <div className="flex flex-wrap gap-2">
+                  <AllTopicsButton topics={tree.topics} subject={tree.subject} exam={exam} />
+                  <Button variant="outline" size="sm" onClick={() => setDialog(exam)}><Pencil /> Edit {exam.exam_name}</Button>
+                </div>
               </div>
               {(() => {
                 const day = subjectDate(exam, tree.subject.name);

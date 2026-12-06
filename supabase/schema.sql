@@ -173,3 +173,6 @@ begin
     end loop;
   end if;
 end $$;
+
+-- Make the API see new tables and columns straight away.
+notify pgrst, 'reload schema';
