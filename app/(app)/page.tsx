@@ -67,7 +67,7 @@ export default function HomePage() {
 
         <BentoCard className="sm:col-span-2">
           <h2 className="font-semibold">{due.length ? "Today's priority tasks" : "Next tasks"}</h2>
-          <ul className="mt-3 grid gap-2">
+          <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
             <AnimatePresence initial={false}>{priority.map((t) => <TaskCard key={t.id} todo={t} showColumn />)}</AnimatePresence>
           </ul>
           {!priority.length && <Empty>All clear. <Link href="/todos" className="text-forest underline">Add a task</Link></Empty>}
@@ -75,13 +75,13 @@ export default function HomePage() {
 
         <BentoCard className="sm:col-span-2">
           <h2 className="font-semibold">Next exams and deadlines</h2>
-          <ul className="mt-3 grid gap-2">
+          <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
             {upcoming.slice(0, 4).map((d) => (
-              <li key={d.id} className="rounded-2xl border p-3">
-                <div className="flex items-center gap-3">
-                  <Dot color={d.color} />
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{d.title}</span>
-                  <span className="text-xs whitespace-nowrap text-muted-foreground">{shortDate(d.date)} · {daysUntil(d.date)} d</span>
+              <li key={d.id} className="min-w-0 rounded-2xl border p-3">
+                <div className="flex items-start gap-3">
+                  <Dot color={d.color} className="mt-1.5" />
+                  <span className="min-w-0 flex-1 text-sm font-medium break-words">{d.title}</span>
+                  <span className="mt-0.5 text-xs whitespace-nowrap text-muted-foreground">{shortDate(d.date)} · {daysUntil(d.date)} d</span>
                 </div>
                 {d.exam && forSubject(d.exam.id, d.exam.subject).tested > 0 && (
                   <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
