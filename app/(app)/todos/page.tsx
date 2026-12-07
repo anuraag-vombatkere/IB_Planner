@@ -5,6 +5,7 @@ import { ArrowUpDown, Check, ChevronLeft, ChevronRight, GripVertical, RotateCcw 
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { useData } from "@/components/app/data-provider";
 import { AddTask, TaskCard, byPriority } from "@/components/app/tasks";
+import { TodoList } from "@/components/app/todo-list";
 import { Bento, BentoCard, Dot, LevelTag, PageHeader, Picker, Segmented } from "@/components/app/ui";
 import { Button } from "@/components/ui/button";
 import { boardColumns, columnColor, columnTitle, tagsForColumn, workspaces } from "@/lib/subjects";
@@ -12,6 +13,8 @@ import { cn } from "@/lib/utils";
 
 const ALL = "All tags";
 const SHOW = ["All", "Open", "Done"] as const;
+const VIEWS = ["Board", "List"] as const;
+type View = (typeof VIEWS)[number];
 
 /** Column order is a per-device preference, kept in localStorage. */
 const ORDER_EVENT = "board-order";
@@ -41,6 +44,18 @@ function useColumnOrder(userId: string) {
   return [order, save] as const;
 }
 
+/** Board or list, remembered per device like the column order. */
+function useView(userId: string) {
+  const key = `ib-planner:todo-view:${userId}`;
+  const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(key), () => null);
+  const view: View = raw === "List" ? "List" : "Board";
+  const save = useCallback((next: View) => {
+    localStorage.setItem(key, next);
+    window.dispatchEvent(new Event(ORDER_EVENT));
+  }, [key]);
+  return [view, save] as const;
+}
+
 /** Saved order first, then any column it doesn't mention yet, in default order. */
 const applyOrder = (columns: string[], order: string[]) =>
   [...order.filter((c) => columns.includes(c)), ...columns.filter((c) => !order.includes(c))];
@@ -53,6 +68,7 @@ export default function TodosPage() {
   const [reordering, setReordering] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
   const [order, saveOrder] = useColumnOrder(profile.user_id);
+  const [view, setView] = useView(profile.user_id);
 
   const columns = boardColumns(profile.subjects);
   const former = [...new Set(todos.map((t) => t.column_name))].filter((c) => !columns.includes(c));
@@ -84,7 +100,7 @@ export default function TodosPage() {
 
   return (
     <>
-      <PageHeader title="To-Do Board" subtitle={reordering
+      <PageHeader title={view === "List" ? "To-Do List" : "To-Do Board"} subtitle={reordering
         ? "Drag a card by its header, or use the arrows, to change the order."
         : "Tasks with an IA tag also show on that IA's page."}>
         {reordering ? (
@@ -96,14 +112,22 @@ export default function TodosPage() {
           </>
         ) : (
           <>
+            <Segmented id="todo-view" label="View" value={view} onChange={setView} options={VIEWS} />
             <Segmented id="todo-show" label="Show" value={show} onChange={setShow} options={SHOW} />
             <Picker label="Filter by IA tag" value={tag} onChange={setTag} size="sm" className="rounded-full"
               options={[ALL, ...workspaces(profile.subjects).map((w) => w.tag)].map((v) => ({ value: v, label: v }))} />
-            <Button variant="outline" size="sm" className="rounded-full" onClick={() => setReordering(true)}><ArrowUpDown /> Reorder</Button>
+            {view === "Board" && (
+              <Button variant="outline" size="sm" className="rounded-full" onClick={() => setReordering(true)}><ArrowUpDown /> Reorder</Button>
+            )}
           </>
         )}
       </PageHeader>
 
+      {view === "List" ? (
+        <Bento className="pb-4">
+          <TodoList todos={visible} empty={tag === ALL && show === "All" ? "No tasks yet. Switch to Board to add one." : "No matching tasks"} />
+        </Bento>
+      ) : (<>
       <div className="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 md:hidden">
         {shown.map((c) => (
           <button key={c} type="button" className="flex shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-xs font-medium"
@@ -128,7 +152,7 @@ export default function TodosPage() {
                 onDragLeave={() => setOver(null)}
                 onDrop={(e) => drop(e, column)}
                 className={cn(
-                  "relative flex h-[30rem] scroll-mt-20 flex-col gap-3 overflow-hidden p-4 md:scroll-mt-8",
+                  "relative flex h-[21rem] scroll-mt-20 flex-col gap-3 overflow-hidden p-4 md:scroll-mt-8",
                   over === column && dragging !== column && "border-emerald-brand bg-mint",
                   reordering && "ring-2 ring-emerald-brand/20",
                   dragging === column && "opacity-50",
@@ -161,7 +185,7 @@ export default function TodosPage() {
                     </span>
                   )}
                 </div>
-                <div className={cn("no-scrollbar min-h-0 flex-1 overflow-y-auto rounded-2xl bg-muted/70 p-2", reordering && "pointer-events-none opacity-60")} inert={reordering}>
+                <div className={cn("thin-scrollbar min-h-0 flex-1 overflow-y-auto rounded-2xl bg-muted/70 p-2", reordering && "pointer-events-none opacity-60")} inert={reordering}>
                   {rows.length ? (
                     <ul className="grid gap-1.5">
                       <AnimatePresence initial={false}>{rows.map((t) => <TaskCard key={t.id} todo={t} draggable={!reordering} compact />)}</AnimatePresence>
@@ -180,6 +204,7 @@ export default function TodosPage() {
           })}
         </Bento>
       </LayoutGroup>
+      </>)}
     </>
   );
 }

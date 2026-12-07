@@ -61,7 +61,7 @@ export default function HomePage() {
         </Stat>
 
         <BentoCard className="sm:col-span-2 xl:col-span-3"><StudyChart /></BentoCard>
-        <BentoCard className="border-0 bg-transparent p-0 sm:col-span-2 xl:col-span-1"><div className="mx-auto max-w-sm"><StudyTimer /></div></BentoCard>
+        <BentoCard className="border-0 bg-transparent p-0 sm:col-span-2 xl:col-span-1"><div className="mx-auto max-w-sm xl:h-full xl:max-w-none"><StudyTimer /></div></BentoCard>
 
         <BentoCard className="sm:col-span-2">
           <h2 className="font-semibold">{due.length ? "Today's priority tasks" : "Next tasks"}</h2>

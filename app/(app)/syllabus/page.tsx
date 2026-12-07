@@ -164,6 +164,12 @@ function TopicCard({ topic, subject, exam }: { topic: Topic; subject: ChosenSubj
   return (
     <div className="rounded-2xl border">
       <div className="flex items-center gap-3 p-3">
+        <Checkbox
+          aria-label={`Revised all of ${topic.title}`}
+          disabled={!tested.length}
+          checked={tested.length > 0 && done === tested.length}
+          onCheckedChange={(v) => set(tested, { is_completed: v })}
+        />
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
           <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", !open && "-rotate-90")} />
           <span className="min-w-0">

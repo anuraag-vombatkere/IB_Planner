@@ -75,7 +75,7 @@ export function StudyTimer() {
   }
 
   return (
-    <div className="relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-3xl p-5 hero">
+    <div className="relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-3xl p-5 hero xl:aspect-auto xl:h-full">
       <Topo className="absolute inset-0 size-full" />
       <div className="relative flex items-center justify-between gap-2">
         <h2 className="text-sm font-medium text-white/80">Study timer</h2>

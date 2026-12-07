@@ -64,7 +64,7 @@ export function AddTask({ column, fixedTag }: { column: string; fixedTag?: strin
   );
 }
 
-function EditTask({ todo, onClose }: { todo: Todo; onClose: () => void }) {
+export function EditTask({ todo, onClose }: { todo: Todo; onClose: () => void }) {
   const { patch, remove, profile } = useData();
   const [title, setTitle] = useState(todo.title);
   const [due, setDue] = useState(todo.due_date ?? "");
