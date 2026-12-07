@@ -62,8 +62,7 @@ function ExamDialog({ exam, onClose }: { exam: Exam | null; onClose: () => void 
           <DialogDescription>Each exam has its own list of tested topics. Set the day each subject sits it.</DialogDescription>
         </DialogHeader>
         <form onSubmit={save} className="grid gap-4">
-          <div className="grid gap-1.5"><Label htmlFor="e-name">Exam name</Label><Input id="e-name" list="exam-names" placeholder="Mock Exams" value={name} onChange={(e) => setName(e.target.value)} /></div>
-          <datalist id="exam-names"><option value="Mock Exams" /><option value="Term 2 Finals" /><option value="May 2027 Finals" /></datalist>
+          <div className="grid gap-1.5"><Label htmlFor="e-name">Exam name</Label><Input id="e-name" autoComplete="off" placeholder="Mock Exams" value={name} onChange={(e) => setName(e.target.value)} /></div>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">Dates</legend>
             <div className="flex gap-2">
