@@ -4,7 +4,7 @@ import { AnimatePresence, LayoutGroup } from "framer-motion";
 import { useState } from "react";
 import { useData } from "@/components/app/data-provider";
 import { AddTask, TaskCard, byPriority } from "@/components/app/tasks";
-import { Bento, BentoCard, Dot, Empty, LevelTag, PageHeader, Picker, Segmented } from "@/components/app/ui";
+import { Bento, BentoCard, Dot, LevelTag, PageHeader, Picker, Segmented } from "@/components/app/ui";
 import { EPS_COLLEGE, TOK_EE, boardColumns, columnColor, tagsForColumn, workspaces } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 
@@ -53,30 +53,44 @@ export default function TodosPage() {
       </div>
 
       <LayoutGroup>
-        <Bento className="items-start pb-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <Bento className="pb-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {shown.map((column, i) => {
             const rows = visible.filter((t) => t.column_name === column);
             const subject = profile.subjects.find((s) => s.name === column);
             const isFormer = former.includes(column);
+            const color = columnColor(column, profile.subjects);
             return (
               <BentoCard
                 key={column} id={`col-${i}`} aria-label={TITLES[column] ?? column}
                 onDragOver={(e) => { if (!isFormer) { e.preventDefault(); setOver(column); } }}
                 onDragLeave={() => setOver(null)}
                 onDrop={(e) => drop(e, column)}
-                className={cn("flex scroll-mt-20 flex-col gap-3 p-4 md:scroll-mt-8", over === column && "border-emerald-brand bg-mint")}
+                className={cn(
+                  "relative flex h-[30rem] scroll-mt-20 flex-col gap-3 overflow-hidden p-4 md:scroll-mt-8",
+                  over === column && "border-emerald-brand bg-mint",
+                )}
               >
-                <div className="flex items-center gap-2">
-                  <Dot color={columnColor(column, profile.subjects)} />
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: color }} />
+                <div className="flex h-7 items-center gap-2">
+                  <Dot color={color} />
                   <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">{TITLES[column] ?? column}</h2>
                   {subject && <LevelTag level={subject.level} />}
-                  <span className="text-xs text-muted-foreground tabular-nums">{rows.filter((t) => !t.completed).length} open</span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground tabular-nums">
+                    {rows.filter((t) => !t.completed).length} open
+                  </span>
+                </div>
+                <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto rounded-2xl bg-muted/70 p-2">
+                  {rows.length ? (
+                    <ul className="grid gap-1.5">
+                      <AnimatePresence initial={false}>{rows.map((t) => <TaskCard key={t.id} todo={t} draggable compact />)}</AnimatePresence>
+                    </ul>
+                  ) : (
+                    <p className="grid h-full place-items-center text-sm text-muted-foreground">
+                      {tag === ALL && show === "All" ? "No tasks yet" : "No matching tasks"}
+                    </p>
+                  )}
                 </div>
                 {isFormer ? <p className="text-xs text-muted-foreground">No longer one of your subjects. Move or finish these tasks.</p> : <AddTask column={column} />}
-                <ul className="grid gap-2">
-                  <AnimatePresence initial={false}>{rows.map((t) => <TaskCard key={t.id} todo={t} draggable />)}</AnimatePresence>
-                </ul>
-                {!rows.length && <Empty>{tag === ALL && show === "All" ? "No tasks yet" : "No matching tasks"}</Empty>}
               </BentoCard>
             );
           })}

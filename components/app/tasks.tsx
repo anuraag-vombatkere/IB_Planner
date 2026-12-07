@@ -116,7 +116,8 @@ function EditTask({ todo, onClose }: { todo: Todo; onClose: () => void }) {
   );
 }
 
-export function TaskCard({ todo, draggable, showColumn }: { todo: Todo; draggable?: boolean; showColumn?: boolean }) {
+/** `compact` is the slim row used inside To-Do Board columns. */
+export function TaskCard({ todo, draggable, showColumn, compact }: { todo: Todo; draggable?: boolean; showColumn?: boolean; compact?: boolean }) {
   const { patch } = useData();
   const [editing, setEditing] = useState(false);
   const overdue = !todo.completed && todo.due_date !== null && daysUntil(todo.due_date) < 0;
@@ -130,14 +131,20 @@ export function TaskCard({ todo, draggable, showColumn }: { todo: Todo; draggabl
       <div
         draggable={draggable}
         onDragStart={(e) => { e.dataTransfer.setData("text/plain", todo.id); e.dataTransfer.effectAllowed = "move"; }}
-        className={cn("group flex items-start gap-3 rounded-2xl border bg-white p-3", draggable && "md:cursor-grab", todo.completed && "bg-muted/60")}
+        className={cn(
+          "group flex items-start gap-3 bg-white",
+          compact ? "rounded-xl px-3 py-2.5 shadow-xs ring-1 ring-black/[0.04] transition-shadow hover:shadow-sm" : "rounded-2xl border p-3",
+          draggable && "md:cursor-grab",
+          todo.completed && (compact ? "opacity-60" : "bg-muted/60"),
+        )}
       >
         <Checkbox
           aria-label={`Mark "${todo.title}" ${todo.completed ? "not done" : "done"}`} className="mt-0.5"
           checked={todo.completed} onCheckedChange={(v) => void patch("todos", todo.id, { completed: v })}
         />
         <div className="min-w-0 flex-1">
-          <p className={cn("text-sm break-words", todo.completed && "text-muted-foreground line-through")}>{todo.title}</p>
+          <p title={compact ? todo.title : undefined}
+            className={cn("text-sm break-words", compact && "line-clamp-2", todo.completed && "text-muted-foreground line-through")}>{todo.title}</p>
           {(todo.due_date || todo.ia_tag || showColumn) && (
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {todo.ia_tag && <Tag>{todo.ia_tag}</Tag>}
@@ -150,7 +157,8 @@ export function TaskCard({ todo, draggable, showColumn }: { todo: Todo; draggabl
             </div>
           )}
         </div>
-        <Button variant="ghost" size="icon-xs" aria-label={`Edit "${todo.title}"`} onClick={() => setEditing(true)} className="text-muted-foreground">
+        <Button variant="ghost" size="icon-xs" aria-label={`Edit "${todo.title}"`} onClick={() => setEditing(true)}
+          className={cn("text-muted-foreground", compact && "md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100")}>
           <Pencil />
         </Button>
       </div>
