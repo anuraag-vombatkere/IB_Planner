@@ -8,15 +8,17 @@ export const metadata: Metadata = { title: "My profile" };
 
 export default async function OnboardingPage() {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+  // getClaims checks the session locally; getUser would add a round trip to the auth server.
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims) redirect("/login");
   const { data: profile, error } = await supabase
-    .from("profiles").select("*").eq("user_id", data.user.id).maybeSingle<Profile>();
+    .from("profiles").select("*").eq("user_id", claims.sub).maybeSingle<Profile>();
   if (error) throw new Error(`Could not load your profile: ${error.message}`);
   return (
     <SubjectSelector
-      userId={data.user.id}
-      fullName={profile?.full_name || String(data.user.user_metadata.full_name ?? "")}
+      userId={claims.sub}
+      fullName={profile?.full_name || String(claims.user_metadata?.full_name ?? "")}
       target={profile?.target_points ?? 38}
       initial={profile?.subjects ?? []}
       editing={profile?.onboarding_complete ?? false}

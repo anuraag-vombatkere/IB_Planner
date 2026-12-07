@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { Check, Trash2, X } from "lucide-react";
+import { ArrowLeft, Check, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -34,6 +34,8 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
   const problem = validateSelection(chosen);
   const missing = missingGroups(chosen);
   const count = (level: Level) => chosen.filter((x) => x.level === level).length;
+  const key = (list: ChosenSubject[]) => list.map((x) => `${x.id}:${x.level}`).sort().join();
+  const changed = name !== fullName || points !== String(target) || key(chosen) !== key(initial);
 
   function toggle(id: string, level: Level) {
     const current = chosen.find((x) => x.id === id);
@@ -90,7 +92,12 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-6xl p-4 pb-64 md:p-8 md:pb-48">
-        <Logo />
+        <div className="flex items-center justify-between gap-3">
+          <Logo />
+          {editing && (
+            <Link href="/" className={buttonVariants({ variant: "ghost" })}><ArrowLeft /> Back</Link>
+          )}
+        </div>
         <h1 className="mt-8 text-3xl font-semibold tracking-tight">{editing ? "My profile" : "Choose your six subjects"}</h1>
         <p className="mt-1 text-muted-foreground">
           Pick 3 at Higher Level (HL) and 3 at Standard Level (SL). Your syllabus, IAs and task board are built from this.
@@ -163,10 +170,16 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
             )}
           </div>
           <div className="flex gap-2">
-            {editing && <Link href="/" className={buttonVariants({ variant: "outline", size: "lg" })}>Cancel</Link>}
-            <Button size="lg" disabled={Boolean(problem) || busy} title={problem ?? undefined} onClick={save}>
-              {busy ? "Saving…" : editing ? "Save subjects" : "Build my planner"}
-            </Button>
+            {editing && !changed ? (
+              <Link href="/" className={buttonVariants({ size: "lg" })}><ArrowLeft /> Back</Link>
+            ) : (
+              <>
+                {editing && <Link href="/" className={buttonVariants({ variant: "outline", size: "lg" })}>Cancel</Link>}
+                <Button size="lg" disabled={Boolean(problem) || busy} title={problem ?? undefined} onClick={save}>
+                  {busy ? "Saving…" : editing ? "Save changes" : "Build my planner"}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </div>
