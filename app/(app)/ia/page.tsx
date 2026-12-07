@@ -19,14 +19,22 @@ const DEFAULT_PROMPTS = {
   notes: "Description and methodology notes",
   notesHint: "Method, variables, sources, feedback from your teacher…",
   note: "",
+  /** Hide the question field and show a single notes box. */
+  notesOnly: false,
 };
+
+/** Individual orals that only need a notes box. */
+const NOTES_ONLY = new Set(["hindi-b", "spanish-ab"]);
 
 /** Field labels that match how each internal assessment is set. */
 function promptsFor(space: Workspace) {
+  if (space.id && NOTES_ONLY.has(space.id))
+    return { ...DEFAULT_PROMPTS, notes: "Notes", notesHint: "Anything for your individual oral…", notesOnly: true };
   if (space.tag === "TOK") return { ...DEFAULT_PROMPTS, question: "Essay title / exhibition prompt" };
   // Language A: language and literature guide, first assessment 2026
   if (space.id === "english-a-langlit")
     return {
+      ...DEFAULT_PROMPTS,
       question: "Global issue",
       questionHint: "A specific issue that is wide in scale, transnational and felt in everyday local contexts",
       notes: "Work, body of work and extracts",
@@ -72,9 +80,13 @@ function IAWorkspace({ space }: { space: Workspace }) {
       </BentoCard>
       <BentoCard className="lg:col-span-3">
         {prompts.note && <p className="mb-3 rounded-2xl bg-mint p-3 text-xs text-forest">{prompts.note}</p>}
-        <Label htmlFor="rq" className="mb-2 font-semibold">{prompts.question}</Label>
-        <AutosaveText id="rq" rows={3} placeholder={prompts.questionHint} value={ia.research_question} onSave={(v) => patch("internal_assessments", ia.id, { research_question: v })} />
-        <Label htmlFor="desc" className="mt-3 mb-2 font-semibold">{prompts.notes}</Label>
+        {!prompts.notesOnly && (
+          <>
+            <Label htmlFor="rq" className="mb-2 font-semibold">{prompts.question}</Label>
+            <AutosaveText id="rq" rows={3} placeholder={prompts.questionHint} value={ia.research_question} onSave={(v) => patch("internal_assessments", ia.id, { research_question: v })} />
+          </>
+        )}
+        <Label htmlFor="desc" className={cn("mb-2 font-semibold", !prompts.notesOnly && "mt-3")}>{prompts.notes}</Label>
         <AutosaveText id="desc" className="min-h-52" placeholder={prompts.notesHint} value={ia.description} onSave={(v) => patch("internal_assessments", ia.id, { description: v })} />
       </BentoCard>
       <BentoCard className="lg:col-span-2">
