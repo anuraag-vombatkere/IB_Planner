@@ -10,41 +10,27 @@ const literature = `
 - 2.3 Individual oral
 - 2.4 HL essay [HL]`;
 
-// Language A: language and literature guide, first assessment 2026 (updated November 2025).
-// Areas keep the codes 1.1-1.3 so revision ticked off under the 2021 outline carries over.
+// Language A: language and literature, as the school teaches it: Paper 1 text types
+// and the Paper 2 works, the same at HL and SL.
 const langLit = `
-# 1 Areas of exploration
-- 1.1 Readers, writers and texts
-- 1.2 Time and space
-- 1.3 Intertextuality: connecting texts
-# C Concepts
-- C.1 Identity
-- C.2 Culture
-- C.3 Creativity
-- C.4 Communication
-- C.5 Perspective
-- C.6 Transformation
-- C.7 Representation
-# P1 Paper 1: Guided textual analysis
-- P1.a Analysing one of two unseen non-literary passages (1 h 15 min) [SL]
-- P1.b Analysing both unseen non-literary passages (2 h 15 min) [HL]
-- P1.c Non-literary text types
-# P2 Paper 2: Comparative essay
-- P2.1 Literary work 1
-- P2.2 Literary work 2
-- P2.3 Literary work 3
-- P2.4 Literary work 4
-- P2.5 Literary work 5 [HL]
-- P2.6 Literary work 6 [HL]
-- P2.7 Comparative essay practice
-# IO Individual oral: global issue fields of inquiry
-- IO.1 Culture, identity and community
-- IO.2 Beliefs, values and education
-- IO.3 Politics, power and justice
-- IO.4 Art, creativity and the imagination
-- IO.5 Science, technology and the environment
-# HL HL essay [HL]
-- HL.1 Line of inquiry on a work or non-literary body of work (1,200-1,500 words) [HL]`;
+# Paper 1
+- Opinion column
+- Article
+- Interview
+- News report
+- Photojournalism
+- Infographic
+- Cartoon
+- Comic strip
+- Advertisement
+- Blog
+- Brochure
+- Magazine cover
+- Speech
+- Posters
+# Paper 2
+- Woman at Point Zero
+- The Handmaid's Tale`;
 
 // Language B guide, first assessment 2020. Each language gets the outline in that
 // language. Codes match the original English outline so saved progress carries over.

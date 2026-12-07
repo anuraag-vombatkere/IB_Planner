@@ -18,9 +18,9 @@ test("HL physics has more than SL", () => {
   const n = (level: "HL" | "SL") => syllabusFor({ id: "physics", name: "Physics", level }, []).flatMap(leaves).length;
   assert.equal(n("HL") - n("SL"), 12);
 });
-test("Lang & Lit keeps 2021 area ids and splits Paper 1 by level", () => {
+test("Lang & Lit has the same Paper 1 and Paper 2 outline at both levels", () => {
   const ids = (level: "HL" | "SL") => syllabusFor({ id: "english-a-langlit", name: "English", level }, []).flatMap(leaves).map((l) => l.id);
-  for (const level of ["HL", "SL"] as const) assert.ok(ids(level).includes("english-a-langlit/1-1"));
-  assert.ok(ids("SL").includes("english-a-langlit/p1-a") && !ids("SL").includes("english-a-langlit/p1-b"));
-  assert.ok(ids("HL").includes("english-a-langlit/p2-6") && !ids("SL").includes("english-a-langlit/p2-6"));
+  assert.deepEqual(ids("HL"), ids("SL"));
+  assert.equal(ids("SL").length, 16);
+  assert.ok(ids("SL").includes("english-a-langlit/the-handmaid-s-tale"));
 });

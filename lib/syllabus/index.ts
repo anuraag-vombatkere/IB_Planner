@@ -13,7 +13,7 @@ const LANG_B = 2020;
 const GUIDE_YEAR: Record<string, number> = {
   physics: 2025, chemistry: 2025, biology: 2025, "design-technology": 2027, ess: 2026,
   "computer-science": 2027,
-  "english-a-langlit": 2026, "english-a-lit": 2021, "math-aa": 2021, "math-ai": 2021,
+  "english-a-lit": 2021, "math-aa": 2021, "math-ai": 2021,
   economics: 2024, business: 2024, psychology: 2027, "spanish-ab": 2020,
 };
 
@@ -22,6 +22,7 @@ export function outlineSource(id: string): { text: string; warn: boolean } {
   const year = GUIDE_YEAR[id] ?? (/-b$/.test(id) ? LANG_B : undefined);
   if (ARTS.has(id)) return { text: "IB Arts subjects are assessed through coursework and performance, with no written exam. Add your own topics if useful.", warn: true };
   if (!hasOutline(id)) return { text: "No outline for this subject yet. Add your own topics below.", warn: true };
+  if (id === "english-a-langlit") return { text: "Paper 1 text types and the Paper 2 works your class studies.", warn: false };
   if (id === "french-ab") return { text: "Prescribed topics from the official ab initio guide (2020), translated into French. Topic wording not yet checked against the French edition.", warn: true };
   if (id === "hindi-b") return { text: "From the official IB guide, first assessment 2020, translated into Hindi (the IB publishes no Hindi edition).", warn: false };
   if (!year) return { text: "Starter outline, not yet checked against the official subject guide.", warn: true };
