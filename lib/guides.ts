@@ -41,6 +41,10 @@ const WEIGHTS: Record<string, Record<Level, Weights>> = {
     SL: [["Paper 1", 20], ["Paper 2", 40], ["IA", 40]],
     HL: [["Paper 1", 25], ["Paper 2", 45], ["IA", 30]],
   },
+  "computer-science": {
+    SL: [["Paper 1", 35], ["Paper 2", 35], ["IA", 30]],
+    HL: [["Paper 1", 40], ["Paper 2", 40], ["IA", 20]],
+  },
   ess: {
     SL: [["Paper 1", 25], ["Paper 2", 50], ["IA", 25]],
     HL: [["Paper 1", 30], ["Paper 2", 50], ["IA", 20]],

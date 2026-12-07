@@ -24,7 +24,7 @@ const DEFAULT_PROMPTS = {
 };
 
 /** Individual orals that only need a notes box. */
-const NOTES_ONLY = new Set(["french-b", "french-ab", "hindi-b", "spanish-ab"]);
+const NOTES_ONLY = new Set(["french-b", "french-ab", "hindi-b", "chinese-b", "spanish-ab"]);
 
 /** Field labels that match how each internal assessment is set. */
 function promptsFor(space: Workspace) {
@@ -40,6 +40,16 @@ function promptsFor(space: Workspace) {
       notes: "Work, body of work and extracts",
       notesHint: "The literary work and non-literary body of work, an extract of up to 40 lines from each, and practice notes…",
       note: "Your IA is the individual oral: 10 minutes on how your global issue is presented in one literary work and one non-literary body of work, then 5 minutes of teacher questions.",
+    };
+  // Computer science guide, first assessment 2027
+  if (space.id === "computer-science")
+    return {
+      ...DEFAULT_PROMPTS,
+      question: "Problem and client",
+      questionHint: "The problem you're solving with software, and who it's for",
+      notes: "Solution notes",
+      notesHint: "Success criteria, planning, system design, development progress, testing and evaluation…",
+      note: "Your IA is the computational solution: a coded product you build for a problem of your choice, documented and shown in a video.",
     };
   return DEFAULT_PROMPTS;
 }

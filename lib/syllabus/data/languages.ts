@@ -138,6 +138,51 @@ const languageBHindi = `
 - 7.1 साहित्यिक कृति 1 [HL]
 - 7.2 साहित्यिक कृति 2 [HL]`;
 
+// Wording from the official Chinese edition (语言B指南, 2020年首次评估, translated from the February 2018 English guide).
+const languageBChinese = `
+# 1 身份认同
+- 1.1 生活方式
+- 1.2 健康和幸福
+- 1.3 信念和价值观
+- 1.4 次文化
+- 1.5 语言与身份认同
+# 2 体验
+- 2.1 休闲活动
+- 2.2 假日和旅行
+- 2.3 生活故事
+- 2.4 生活礼仪
+- 2.5 风俗与传统
+- 2.6 迁移
+# 3 人类发明创造
+- 3.1 娱乐
+- 3.2 各种艺术表现形式
+- 3.3 交流与媒体
+- 3.4 技术
+- 3.5 科学创新
+# 4 社会组织
+- 4.1 社会关系
+- 4.2 社区/群体
+- 4.3 社会参与
+- 4.4 教育
+- 4.5 职场
+- 4.6 法律与秩序
+# 5 共享地球
+- 5.1 环境
+- 5.2 人权
+- 5.3 和平与冲突
+- 5.4 平等
+- 5.5 全球化
+- 5.6 伦理
+- 5.7 城市环境与乡村环境
+# 6 评估技能
+- 6.1 试卷1：写作
+- 6.2 试卷2：聆听
+- 6.3 试卷2：阅读
+- 6.4 个人口头活动评估
+# 7 文学作品 [HL]
+- 7.1 文学作品1 [HL]
+- 7.2 文学作品2 [HL]`;
+
 // Language ab initio guide, first assessment 2020: five themes, four prescribed topics each.
 // Wording from the official Spanish edition (Guía de Lengua ab initio, actualizada mayo 2019).
 const abInitioSpanish = `
@@ -211,6 +256,7 @@ export const languages: Record<string, string> = {
   "english-a-lit": literature,
   "french-b": languageBFrench,
   "hindi-b": languageBHindi,
+  "chinese-b": languageBChinese,
   "spanish-ab": abInitioSpanish,
   "french-ab": abInitioFrench,
 };

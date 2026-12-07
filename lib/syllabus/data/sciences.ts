@@ -182,4 +182,42 @@ export const sciences: Record<string, string> = {
 - HL.a Environmental law [HL]
 - HL.b Environmental economics [HL]
 - HL.c Environmental ethics [HL]`,
+  // Computer science guide, first assessment 2027
+  "computer-science": `
+# A1 Computer fundamentals
+- A1.1 Computer hardware and operation
+- A1.2 Data representation and computer logic
+- A1.3 Operating systems and control systems
+- A1.4 Translation [HL]
+# A2 Networks
+- A2.1 Network fundamentals
+- A2.2 Network architecture
+- A2.3 Data transmissions
+- A2.4 Network security
+# A3 Databases
+- A3.1 Database fundamentals
+- A3.2 Database design
+- A3.3 Database programming
+- A3.4 Alternative databases and data warehouses [HL]
+# A4 Machine learning
+- A4.1 Machine learning fundamentals
+- A4.2 Data preprocessing [HL]
+- A4.3 Machine learning approaches [HL]
+- A4.4 Ethical considerations
+# B1 Computational thinking
+- B1.1 Approaches to computational thinking
+# B2 Programming
+- B2.1 Programming fundamentals
+- B2.2 Data structures
+- B2.3 Programming constructs
+- B2.4 Programming algorithms
+- B2.5 File processing
+# B3 Object-oriented programming
+- B3.1 Fundamentals of OOP for a single class
+- B3.2 Fundamentals of OOP for multiple classes [HL]
+# B4 Abstract data types [HL]
+- B4.1 Fundamentals of ADTs [HL]
+# CS Case study
+- CS.1 Pre-seen case study
+- CS.2 Challenge questions [HL]`,
 };

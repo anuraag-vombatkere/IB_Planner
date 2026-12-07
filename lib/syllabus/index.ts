@@ -12,6 +12,7 @@ const LANG_B = 2020;
 /** First-assessment year of the official guide each outline was taken from. */
 const GUIDE_YEAR: Record<string, number> = {
   physics: 2025, chemistry: 2025, biology: 2025, "design-technology": 2027, ess: 2026,
+  "computer-science": 2027,
   "english-a-langlit": 2026, "english-a-lit": 2021, "math-aa": 2021, "math-ai": 2021,
   economics: 2024, business: 2024, psychology: 2027, "spanish-ab": 2020,
 };
