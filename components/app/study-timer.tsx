@@ -78,11 +78,11 @@ export function StudyTimer() {
     <div className="relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-3xl p-5 hero xl:aspect-auto xl:h-full">
       <Topo className="absolute inset-0 size-full" />
       <div className="relative flex items-center justify-between gap-2">
-        <h2 className="text-sm font-medium text-white/80">Study timer</h2>
+        <h2 className="shrink-0 text-sm font-medium whitespace-nowrap text-white/80">Study timer</h2>
         <Picker
-          label="Subject being studied" value={timer.subject} size="sm" onChange={(subject) => update({ ...timer, subject })}
+          label="Subject being studied" value={timer.subject} size="sm" align="end" onChange={(subject) => update({ ...timer, subject })}
           options={subjects.map((s) => ({ value: s, label: s }))}
-          className="max-w-[70%] rounded-full border-white/20 bg-white/10 text-white [&_svg]:text-white"
+          className="min-w-0 rounded-full border-white/20 bg-white/10 text-white [&_svg]:text-white"
         />
       </div>
       <div className="relative grid place-items-center">

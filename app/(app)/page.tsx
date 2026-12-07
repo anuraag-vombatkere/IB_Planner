@@ -60,8 +60,10 @@ export default function HomePage() {
           <HatchedProgress className="mt-2" label="Syllabus mastery" value={mastery.percent} />
         </Stat>
 
-        <BentoCard className="sm:col-span-2 xl:col-span-3"><StudyChart /></BentoCard>
-        <BentoCard className="border-0 bg-transparent p-0 sm:col-span-2 xl:col-span-1"><div className="mx-auto max-w-sm xl:h-full xl:max-w-none"><StudyTimer /></div></BentoCard>
+        <div className="grid gap-4 sm:col-span-2 xl:col-span-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <BentoCard><StudyChart /></BentoCard>
+          <BentoCard className="border-0 bg-transparent p-0"><div className="mx-auto max-w-sm xl:h-full xl:max-w-none"><StudyTimer /></div></BentoCard>
+        </div>
 
         <BentoCard className="sm:col-span-2">
           <h2 className="font-semibold">{due.length ? "Today's priority tasks" : "Next tasks"}</h2>

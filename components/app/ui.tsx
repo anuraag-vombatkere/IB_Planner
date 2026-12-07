@@ -85,13 +85,14 @@ export function Empty({ children, className }: { children: React.ReactNode; clas
 
 export interface Option { value: string; label: string }
 
-export function Picker({ value, onChange, options, label, className, size }: {
+export function Picker({ value, onChange, options, label, className, size, align = "start" }: {
   value: string; onChange: (v: string) => void; options: Option[]; label: string; className?: string; size?: "sm" | "default";
+  align?: "start" | "end";
 }) {
   return (
     <Select value={value} items={options} onValueChange={(v) => v !== null && onChange(v)}>
       <SelectTrigger aria-label={label} className={className} size={size}><SelectValue /></SelectTrigger>
-      <SelectContent alignItemWithTrigger={false} align="start">
+      <SelectContent alignItemWithTrigger={false} align={align} className="w-auto min-w-(--anchor-width)">
         {options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
       </SelectContent>
     </Select>

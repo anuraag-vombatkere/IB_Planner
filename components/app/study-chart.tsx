@@ -34,6 +34,8 @@ export function StudyChart() {
     });
   }, [study_sessions, subject, range]);
 
+  // Daily: every other day, counted back from today so today is always labelled.
+  const ticks = range === "Daily" ? data.filter((_, i) => (data.length - 1 - i) % 2 === 0).map((d) => d.label) : undefined;
   const total = hours(data.reduce((sum, d) => sum + d.hours * 3600, 0));
   const period = range === "Daily" ? "last 14 days" : "last 8 weeks";
 
@@ -52,9 +54,9 @@ export function StudyChart() {
       </div>
       <div className="mt-4 h-64 min-h-64 flex-1" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -16 }}>
+          <LineChart data={data} margin={{ top: 8, right: 24, bottom: 0, left: -16 }}>
             <CartesianGrid vertical={false} stroke="#EBEBEB" />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#637067" }} minTickGap={24} />
+            <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#637067" }} ticks={ticks} interval={0} />
             <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#637067" }} unit="h" allowDecimals domain={[0, (max: number) => Math.max(1, Math.ceil(max))]} />
             <Tooltip
               cursor={{ stroke: "#637067", strokeDasharray: "3 3" }}
