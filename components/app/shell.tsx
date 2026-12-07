@@ -2,7 +2,7 @@
 
 import { MotionConfig, motion } from "framer-motion";
 import {
-  BookOpen, Calculator, CalendarDays, FlaskConical, LayoutDashboard, Link2, ListChecks, LogOut, Menu, RefreshCw, Settings2, SquareCheckBig,
+  BookOpen, Calculator, CalendarDays, FlaskConical, LayoutDashboard, Link2, ListChecks, LogOut, Menu, RefreshCw, SquareCheckBig, UserRound,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,7 +71,7 @@ function NavItems({ scope, onNavigate }: { scope: string; onNavigate?: () => voi
           <p className="text-xs text-forest/80">Target: {profile.target_points} points</p>
         </div>
         <Link href="/onboarding" onClick={onNavigate} className={cn(row, "text-muted-foreground hover:bg-mint hover:text-forest")}>
-          <Settings2 className="size-4.5" /> Edit subjects
+          <UserRound className="size-4.5" /> My profile
         </Link>
         <button type="button" onClick={logout} className={cn(row, "text-muted-foreground hover:bg-mint hover:text-forest")}>
           <LogOut className="size-4.5" /> Log out

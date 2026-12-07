@@ -1,11 +1,13 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { Check, X } from "lucide-react";
+import { Check, Trash2, X } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { GROUPS, SUBJECTS, missingGroups, sortSubjects, subjectInfo, validateSelection, workspaces } from "@/lib/subjects";
@@ -89,7 +91,7 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-6xl p-4 pb-64 md:p-8 md:pb-48">
         <Logo />
-        <h1 className="mt-8 text-3xl font-semibold tracking-tight">{editing ? "Edit your subjects" : "Choose your six subjects"}</h1>
+        <h1 className="mt-8 text-3xl font-semibold tracking-tight">{editing ? "My profile" : "Choose your six subjects"}</h1>
         <p className="mt-1 text-muted-foreground">
           Pick 3 at Higher Level (HL) and 3 at Standard Level (SL). Your syllabus, IAs and task board are built from this.
           {editing && " Tasks and IAs from subjects you remove are kept."}
@@ -130,6 +132,8 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
             </BentoCard>
           ))}
         </Bento>
+
+        {editing && <DeleteAccount />}
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 p-4 backdrop-blur">
@@ -167,5 +171,61 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
         </div>
       </div>
     </MotionConfig>
+  );
+}
+
+const CONFIRM = "DELETE";
+
+/** Permanently removes the account and, through cascades, all of its data. */
+function DeleteAccount() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function confirm(e: React.FormEvent) {
+    e.preventDefault();
+    if (typed !== CONFIRM || busy) return;
+    setBusy(true);
+    const supabase = createClient();
+    const { error } = await supabase.rpc("delete_account");
+    if (error) {
+      setBusy(false);
+      return toast.error(`Could not delete your account: ${error.message}`);
+    }
+    await supabase.auth.signOut({ scope: "local" });
+    toast.success("Your account has been deleted");
+    router.replace("/login");
+    router.refresh();
+  }
+
+  return (
+    <section className="mt-10 rounded-3xl border border-destructive/30 p-5">
+      <h2 className="font-semibold text-destructive">Delete account</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Permanently delete your account and everything in it: tasks, IAs, exams, syllabus progress, study sessions, links and grades. This can&apos;t be undone.
+      </p>
+      <Button variant="destructive" className="mt-4" onClick={() => setOpen(true)}><Trash2 /> Delete my account</Button>
+      <Dialog open={open} onOpenChange={(o) => { if (!busy) { setOpen(o); setTyped(""); } }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete your account?</DialogTitle>
+            <DialogDescription>All of your planner data will be erased straight away. This can&apos;t be undone.</DialogDescription>
+          </DialogHeader>
+          <form onSubmit={confirm} className="grid gap-4">
+            <div className="grid gap-1.5">
+              <Label htmlFor="confirm-delete">Type {CONFIRM} to confirm</Label>
+              <Input id="confirm-delete" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline" disabled={busy} onClick={() => { setOpen(false); setTyped(""); }}>Cancel</Button>
+              <Button type="submit" variant="destructive" disabled={typed !== CONFIRM || busy}>
+                <Trash2 /> {busy ? "Deleting…" : "Delete account"}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </section>
   );
 }

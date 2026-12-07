@@ -4,7 +4,7 @@ import { SubjectSelector } from "@/components/app/subject-selector";
 import type { Profile } from "@/lib/types";
 import { createClient } from "@/utils/supabase/server";
 
-export const metadata: Metadata = { title: "Choose your subjects" };
+export const metadata: Metadata = { title: "My profile" };
 
 export default async function OnboardingPage() {
   const supabase = await createClient();
