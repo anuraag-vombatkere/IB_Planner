@@ -51,6 +51,14 @@ export const subjectInfo = (id: string) => BY_ID.get(id);
 
 export const TOK_EE = "TOK / EE";
 export const EPS_COLLEGE = "EPS / College";
+export const OTHERS = "Others";
+
+/**
+ * Display names for the non-subject columns. Tasks store the raw column name,
+ * so rename columns here rather than changing the constants above.
+ */
+const COLUMN_TITLES: Record<string, string> = { [TOK_EE]: "TOK & EE", [EPS_COLLEGE]: "Extracurriculars & College" };
+export const columnTitle = (column: string) => COLUMN_TITLES[column] ?? column;
 
 export const iaTagFor = (subjectName: string) => `${subjectName} IA`;
 
@@ -74,13 +82,13 @@ export const workspaces = (subjects: ChosenSubject[]): Workspace[] => [
   { tag: "TOK", subject: "TOK", column: TOK_EE, label: "Theory of Knowledge" },
 ];
 
-export const boardColumns = (subjects: ChosenSubject[]) => [...subjects.map((x) => x.name), TOK_EE, EPS_COLLEGE];
+export const boardColumns = (subjects: ChosenSubject[]) => [...subjects.map((x) => x.name), TOK_EE, EPS_COLLEGE, OTHERS];
 
 export const tagsForColumn = (column: string, subjects: ChosenSubject[]) =>
   workspaces(subjects).filter((w) => w.column === column).map((w) => w.tag);
 
 /** Colorblind-validated categorical order; always shown beside a text label. */
-const COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+const COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948", "#5b7083"];
 export const columnColor = (column: string, subjects: ChosenSubject[]) => {
   const i = boardColumns(subjects).indexOf(column);
   return i < 0 ? "#8a948d" : COLORS[i];

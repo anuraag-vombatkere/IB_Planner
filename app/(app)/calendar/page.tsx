@@ -8,7 +8,7 @@ import { Bento, BentoCard, Dot, Empty, PageHeader, Segmented, Tag } from "@/comp
 import { Button } from "@/components/ui/button";
 import { EXAM_COLOR, allDeadlines, type Deadline } from "@/lib/deadlines";
 import { daysUntil, relativeDay, ymd } from "@/lib/format";
-import { boardColumns, columnColor } from "@/lib/subjects";
+import { boardColumns, columnColor, columnTitle } from "@/lib/subjects";
 import { cn } from "@/lib/utils";
 
 const VIEWS = ["Month", "Week"] as const;
@@ -96,7 +96,7 @@ export default function CalendarPage() {
           </div>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <li className="flex items-center gap-1.5"><Dot color={EXAM_COLOR} className="size-2" />Exams</li>
-            {boardColumns(profile.subjects).map((c) => <li key={c} className="flex items-center gap-1.5"><Dot color={columnColor(c, profile.subjects)} className="size-2" />{c}</li>)}
+            {boardColumns(profile.subjects).map((c) => <li key={c} className="flex items-center gap-1.5"><Dot color={columnColor(c, profile.subjects)} className="size-2" />{columnTitle(c)}</li>)}
           </ul>
         </BentoCard>
         <BentoCard className="self-start">

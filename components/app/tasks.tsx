@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { daysUntil, relativeDay } from "@/lib/format";
-import { boardColumns, tagsForColumn } from "@/lib/subjects";
+import { boardColumns, columnTitle, tagsForColumn } from "@/lib/subjects";
 import type { Todo } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useData } from "./data-provider";
@@ -98,7 +98,7 @@ function EditTask({ todo, onClose }: { todo: Todo; onClose: () => void }) {
             <Label>Column</Label>
             <Picker label="Column" value={column} className="w-full"
               onChange={setColumn}
-              options={(columns.includes(column) ? columns : [...columns, column]).map((c) => ({ value: c, label: c }))} />
+              options={(columns.includes(column) ? columns : [...columns, column]).map((c) => ({ value: c, label: columnTitle(c) }))} />
           </div>
           {tags.length > 0 && (
             <div className="grid gap-1.5">
@@ -148,7 +148,7 @@ export function TaskCard({ todo, draggable, showColumn, compact }: { todo: Todo;
           {(todo.due_date || todo.ia_tag || showColumn) && (
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {todo.ia_tag && <Tag>{todo.ia_tag}</Tag>}
-              {showColumn && !todo.ia_tag && <Tag>{todo.column_name}</Tag>}
+              {showColumn && !todo.ia_tag && <Tag>{columnTitle(todo.column_name)}</Tag>}
               {todo.due_date && (
                 <Tag className={overdue ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground"}>
                   <CalendarClock className="size-3" />{relativeDay(todo.due_date)}

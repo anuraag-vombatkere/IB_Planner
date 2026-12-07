@@ -16,7 +16,7 @@ create table if not exists public.todos (
   title text not null check (length(trim(title)) > 0),
   completed boolean not null default false,
   due_date date,
-  -- subject name, 'TOK / EE' or 'EPS / College'
+  -- subject name, 'TOK / EE', 'EPS / College' or 'Others'
   column_name text not null,
   ia_tag text,
   created_at timestamptz not null default now()
