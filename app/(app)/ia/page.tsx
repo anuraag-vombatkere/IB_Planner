@@ -24,7 +24,7 @@ const DEFAULT_PROMPTS = {
 };
 
 /** Individual orals that only need a notes box. */
-const NOTES_ONLY = new Set(["hindi-b", "spanish-ab"]);
+const NOTES_ONLY = new Set(["french-b", "french-ab", "hindi-b", "spanish-ab"]);
 
 /** Field labels that match how each internal assessment is set. */
 function promptsFor(space: Workspace) {
