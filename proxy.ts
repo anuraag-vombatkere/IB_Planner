@@ -34,21 +34,14 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return isAuthPage ? response : redirectTo("/login");
+  // getClaims verifies the JWT locally (refreshing it if expired) instead of
+  // calling the auth server on every navigation like getUser does.
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims) return isAuthPage ? response : redirectTo("/login");
 
   if (isAuthPage) return redirectTo("/");
-  if (pathname === "/onboarding") return response;
-
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("onboarding_complete")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-
-  // On a query error let the page render its own error rather than
-  // sending an existing user back through onboarding.
-  if (!error && !profile?.onboarding_complete) return redirectTo("/onboarding");
+  // The onboarding check lives in app/(app)/layout.tsx, which already loads the
+  // profile; repeating that query here added a database round trip to every click.
   return response;
 }
 

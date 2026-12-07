@@ -28,7 +28,10 @@ function useColumnOrder(userId: string) {
   const key = `ib-planner:board-order:${userId}`;
   const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(key), () => null);
   const order = useMemo<string[]>(() => {
-    try { return raw ? JSON.parse(raw) : []; } catch { return []; }
+    try {
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((c): c is string => typeof c === "string") : [];
+    } catch { return []; }
   }, [raw]);
   const save = useCallback((next: string[] | null) => {
     if (next) localStorage.setItem(key, JSON.stringify(next));

@@ -6,16 +6,17 @@ import { createClient } from "@/utils/supabase/server";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims.sub;
+  if (!userId) redirect("/login");
 
   const { data: profile, error } = await supabase
-    .from("profiles").select("*").eq("user_id", data.user.id).maybeSingle<Profile>();
+    .from("profiles").select("*").eq("user_id", userId).maybeSingle<Profile>();
   if (error) throw new Error(`Could not load your profile: ${error.message}`);
   if (!profile?.onboarding_complete) redirect("/onboarding");
 
   return (
-    <DataProvider key={data.user.id} profile={profile}>
+    <DataProvider key={userId} profile={profile}>
       <Shell>{children}</Shell>
     </DataProvider>
   );

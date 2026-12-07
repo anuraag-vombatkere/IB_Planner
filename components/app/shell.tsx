@@ -81,6 +81,15 @@ function NavItems({ scope, onNavigate }: { scope: string; onNavigate?: () => voi
   );
 }
 
+export function PageSkeleton() {
+  return (
+    <div aria-label="Loading" role="status" className="mx-auto grid max-w-[1500px] animate-pulse gap-4 md:grid-cols-4">
+      {Array.from({ length: 4 }, (_, i) => <div key={i} className="h-32 rounded-3xl border bg-card" />)}
+      <div className="h-80 rounded-3xl border bg-card md:col-span-4" />
+    </div>
+  );
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -112,10 +121,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Button className="mt-4" onClick={reload}><RefreshCw /> Try again</Button>
           </div>
         ) : loading ? (
-          <div aria-label="Loading" role="status" className="grid animate-pulse gap-4 md:grid-cols-4">
-            {Array.from({ length: 4 }, (_, i) => <div key={i} className="h-32 rounded-3xl border bg-card" />)}
-            <div className="h-80 rounded-3xl border bg-card md:col-span-4" />
-          </div>
+          <PageSkeleton />
         ) : (
           <motion.div
             key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}
