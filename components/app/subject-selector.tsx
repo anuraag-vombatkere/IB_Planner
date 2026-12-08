@@ -34,6 +34,11 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
   const problem = validateSelection(chosen);
   const missing = missingGroups(chosen);
   const count = (level: Level) => chosen.filter((x) => x.level === level).length;
+  // 3 HL + 3 SL by default; a fourth HL takes the place of an SL.
+  const slots = (level: Level) => {
+    const hl = count("HL") >= 4 ? 4 : 3;
+    return level === "HL" ? hl : 6 - hl;
+  };
   const key = (list: ChosenSubject[]) => list.map((x) => `${x.id}:${x.level}`).sort().join();
   const changed = name !== fullName || points !== String(target) || key(chosen) !== key(initial);
 
@@ -41,8 +46,11 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
     const current = chosen.find((x) => x.id === id);
     const rest = chosen.filter((x) => x.id !== id);
     if (current?.level === level) return setChosen(rest);
-    if (rest.filter((x) => x.level === level).length >= 3)
-      return toast.info(`You already have 3 ${level} subjects. Remove one first.`);
+    const max = level === "HL" ? 4 : 3;
+    if (rest.filter((x) => x.level === level).length >= max)
+      return toast.info(`You can take at most ${max} ${level} subjects. Remove one first.`);
+    if (rest.length >= 6)
+      return toast.info("You already have six subjects. Remove one first.");
     const info = subjectInfo(id)!;
     if (info.group === 5 && rest.some((x) => subjectInfo(x.id)?.group === 5))
       return toast.info("Only one Mathematics course can be taken.");
@@ -100,7 +108,7 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
         </div>
         <h1 className="mt-8 text-3xl font-semibold tracking-tight">{editing ? "My profile" : "Choose your six subjects"}</h1>
         <p className="mt-1 text-muted-foreground">
-          Pick 3 at Higher Level (HL) and 3 at Standard Level (SL). Your syllabus, IAs and task board are built from this.
+          Pick 3 at Higher Level (HL) and 3 at Standard Level (SL), or 4 HL and 2 SL. Your syllabus, IAs and task board are built from this.
           {editing && " Tasks and IAs from subjects you remove are kept."}
         </p>
         <div className="mt-5 grid max-w-md grid-cols-[1fr_8rem] gap-3">
@@ -148,7 +156,7 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
           <div className="grid flex-1 gap-2">
             {(["HL", "SL"] as const).map((level) => (
               <div key={level} className="flex flex-wrap items-center gap-1.5">
-                <span className="w-14 text-xs font-semibold text-muted-foreground">{level} {count(level)}/3</span>
+                <span className="w-14 text-xs font-semibold text-muted-foreground">{level} {count(level)}/{slots(level)}</span>
                 <AnimatePresence mode="popLayout">
                   {chosen.filter((x) => x.level === level).map((x) => (
                     <motion.button
@@ -160,7 +168,7 @@ export function SubjectSelector({ userId, fullName, target, initial, editing }: 
                     </motion.button>
                   ))}
                 </AnimatePresence>
-                {Array.from({ length: 3 - count(level) }, (_, i) => <span key={i} className="hatched h-6 w-16 rounded-full" />)}
+                {Array.from({ length: Math.max(0, slots(level) - count(level)) }, (_, i) => <span key={i} className="hatched h-6 w-16 rounded-full" />)}
               </div>
             ))}
             {!problem && missing.length > 0 && (

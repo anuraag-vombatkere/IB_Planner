@@ -64,7 +64,7 @@ export const columnTitle = (column: string) => COLUMN_TITLES[column] ?? column;
 
 export const iaTagFor = (subjectName: string) => `${subjectName} IA`;
 
-/** Stored HL first, so columns 1-3 are HL and 4-6 are SL. */
+/** Stored HL first, then SL (3 HL + 3 SL, or 4 HL + 2 SL). */
 export const sortSubjects = (list: ChosenSubject[]) =>
   [...list].sort((a, b) => a.level.localeCompare(b.level) || (subjectInfo(a.id)?.group ?? 9) - (subjectInfo(b.id)?.group ?? 9));
 
@@ -100,7 +100,8 @@ export const columnColor = (column: string, subjects: ChosenSubject[]) => {
 export function validateSelection(list: ChosenSubject[]): string | null {
   const hl = list.filter((x) => x.level === "HL").length;
   const sl = list.filter((x) => x.level === "SL").length;
-  if (hl !== 3 || sl !== 3) return `Choose 3 HL and 3 SL subjects (${hl} HL, ${sl} SL so far).`;
+  if (hl + sl !== 6 || (hl !== 3 && hl !== 4))
+    return `Choose 3 HL and 3 SL, or 4 HL and 2 SL subjects (${hl} HL, ${sl} SL so far).`;
   if (new Set(list.map((x) => x.id)).size !== 6) return "Each subject can only be chosen once.";
   if (list.some((x) => !subjectInfo(x.id)?.levels.includes(x.level))) return "One of these subjects isn't offered at that level.";
   if (list.filter((x) => subjectInfo(x.id)?.group === 5).length > 1) return "Only one Mathematics course can be taken.";

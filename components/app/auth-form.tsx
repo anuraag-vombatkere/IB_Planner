@@ -95,7 +95,7 @@ export function AuthForm({ mode, linkError }: { mode: "login" | "signup"; linkEr
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">{signup ? "Create your planner" : "Welcome back"}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {signup ? "Next, you'll pick your 3 HL and 3 SL subjects." : "Log in to pick up where you left off."}
+          {signup ? "Next, you'll pick your six subjects (3 HL and 3 SL, or 4 HL and 2 SL)." : "Log in to pick up where you left off."}
         </p>
       </div>
       {!isSupabaseConfigured && (

@@ -5,7 +5,7 @@ create table if not exists public.profiles (
   user_id uuid not null unique references auth.users (id) on delete cascade,
   full_name text not null default '',
   target_points int not null default 38 check (target_points between 24 and 45),
-  -- [{ "id": "physics", "name": "Physics", "level": "HL" }, ...]: 3 HL then 3 SL
+  -- [{ "id": "physics", "name": "Physics", "level": "HL" }, ...]: HL first, then SL (3+3 or 4+2)
   subjects jsonb not null default '[]'::jsonb,
   onboarding_complete boolean not null default false
 );

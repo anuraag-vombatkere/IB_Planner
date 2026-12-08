@@ -33,7 +33,7 @@ const exam = (year: 1 | 2, key: string, label: string, full: string, extra?: Par
 /** Every exam and report card, in the order they happen. */
 export const STEPS: Step[] = [
   exam(1, "fa1", "FA 1", "Formative Assessment 1"),
-  exam(1, "ct1", "CT 1", "Class Test 1"),
+  exam(1, "ct1", "CT 1", "Cyclic Test 1"),
   exam(1, "sem1", "Sem 1", "Semester 1 exam"),
   {
     kind: "report", key: "y1-r1", year: 1, label: "Sem 1 report", full: "Semester 1 report card",
@@ -41,7 +41,7 @@ export const STEPS: Step[] = [
     weights: { "y1-fa1": 5, "y1-ct1": 10, "y1-sem1": 20 },
   },
   exam(1, "fa2", "FA 2", "Formative Assessment 2"),
-  exam(1, "ct2", "CT 2", "Class Test 2"),
+  exam(1, "ct2", "CT 2", "Cyclic Test 2"),
   exam(1, "sem2", "Sem 2", "Semester 2 exam"),
   {
     kind: "report", key: "y1-r2", year: 1, label: "Year 1 report", full: "Year 1 overall report card",
