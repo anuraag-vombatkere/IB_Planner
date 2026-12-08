@@ -61,7 +61,7 @@ export function DailyTodos() {
   return (
     <>
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Today&apos;s to-dos</h2>
+        <h2 className="font-semibold">Today&apos;s To-do List</h2>
         {items.length > 0 && <span className="text-xs text-muted-foreground">{left} of {items.length} left</span>}
       </div>
       <p className="mt-1 text-xs text-muted-foreground">Just for today. These won&apos;t be added to your main to-do list.</p>
