@@ -1,12 +1,11 @@
 "use client";
 
-import { AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock, GraduationCap, Hourglass } from "lucide-react";
 import Link from "next/link";
+import { DailyTodos } from "@/components/app/daily-todos";
 import { useData } from "@/components/app/data-provider";
 import { StudyChart } from "@/components/app/study-chart";
 import { StudyTimer } from "@/components/app/study-timer";
-import { TaskCard, byPriority } from "@/components/app/tasks";
 import { Topo } from "@/components/app/topo";
 import { Bento, BentoCard, Dot, Empty, HatchedProgress, PageHeader } from "@/components/app/ui";
 import { useSyllabus } from "@/components/app/use-syllabus";
@@ -44,9 +43,7 @@ export default function HomePage() {
   const upcoming = deadlines.filter((d) => d.kind !== "Task" && !d.done && daysUntil(d.date) >= 0);
   const next = upcoming[0];
 
-  const open = todos.filter((t) => !t.completed).sort(byPriority);
-  const due = open.filter((t) => t.due_date && daysUntil(t.due_date) <= 0);
-  const priority = (due.length ? due : open).slice(0, 5);
+  const open = todos.filter((t) => !t.completed);
   const first = profile.full_name.split(" ")[0];
 
   return (
@@ -65,13 +62,7 @@ export default function HomePage() {
           <BentoCard className="border-0 bg-transparent p-0"><div className="mx-auto max-w-sm xl:h-full xl:max-w-none"><StudyTimer /></div></BentoCard>
         </div>
 
-        <BentoCard className="sm:col-span-2">
-          <h2 className="font-semibold">{due.length ? "Today's priority tasks" : "Next tasks"}</h2>
-          <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
-            <AnimatePresence initial={false}>{priority.map((t) => <TaskCard key={t.id} todo={t} showColumn />)}</AnimatePresence>
-          </ul>
-          {!priority.length && <Empty>All clear. <Link href="/todos" className="text-forest underline">Add a task</Link></Empty>}
-        </BentoCard>
+        <BentoCard className="sm:col-span-2"><DailyTodos /></BentoCard>
 
         <BentoCard className="sm:col-span-2">
           <h2 className="font-semibold">Next exams and deadlines</h2>
